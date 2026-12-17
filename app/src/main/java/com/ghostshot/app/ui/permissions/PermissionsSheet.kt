@@ -39,7 +39,6 @@ fun PermissionsDialog(
     onSelectFolder: () -> Unit,
     onRequestBattery: () -> Unit,
     onRequestOverlay: () -> Unit,
-    onRequestNotificationAccess: () -> Unit,
     onRequestReadMedia: () -> Unit,
     onRequestPostNotifications: () -> Unit
 ) {
@@ -134,13 +133,6 @@ fun PermissionsDialog(
                     subtitle = "Shows the timer pop-up right after a screenshot",
                     granted = status.hasOverlayPermission,
                     onClick = onRequestOverlay
-                )
-
-                PermissionRow(
-                    title = "Notification Access",
-                    subtitle = "Detects screenshot events at 0% idle CPU",
-                    granted = status.hasNotificationAccess,
-                    onClick = onRequestNotificationAccess
                 )
 
                 PermissionRow(

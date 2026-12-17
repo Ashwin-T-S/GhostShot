@@ -9,7 +9,6 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.DocumentsContract
 import android.provider.Settings
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
 data class PermissionStatus(
@@ -17,7 +16,6 @@ data class PermissionStatus(
     val folderDisplay: String?,
     val isBatteryUnrestricted: Boolean,
     val hasOverlayPermission: Boolean,
-    val hasNotificationAccess: Boolean,
     val hasReadMediaPermission: Boolean,
     val hasPostNotifications: Boolean
 ) {
@@ -25,7 +23,6 @@ data class PermissionStatus(
         get() = hasFolderAccess &&
             isBatteryUnrestricted &&
             hasOverlayPermission &&
-            hasNotificationAccess &&
             hasReadMediaPermission &&
             hasPostNotifications
 }
@@ -37,9 +34,6 @@ object PermissionManager {
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         val batteryUnrestricted = powerManager.isIgnoringBatteryOptimizations(context.packageName)
         val overlayGranted = Settings.canDrawOverlays(context)
-        val notificationAccess = NotificationManagerCompat
-            .getEnabledListenerPackages(context)
-            .contains(context.packageName)
 
         val readMediaPermission = readMediaPermissionName()
         val hasReadMedia = ContextCompat.checkSelfPermission(
@@ -61,7 +55,6 @@ object PermissionManager {
             folderDisplay = if (hasFolder) savedFolderDisplay else null,
             isBatteryUnrestricted = batteryUnrestricted,
             hasOverlayPermission = overlayGranted,
-            hasNotificationAccess = notificationAccess,
             hasReadMediaPermission = hasReadMedia,
             hasPostNotifications = hasPostNotifications
         )
@@ -109,9 +102,5 @@ object PermissionManager {
             Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
             Uri.parse("package:${context.packageName}")
         )
-    }
-
-    fun notificationAccessIntent(): Intent {
-        return Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
     }
 }

@@ -351,9 +351,6 @@ class MainActivity : ComponentActivity() {
                         onRequestOverlay = {
                             startActivity(PermissionManager.overlaySettingsIntent(context))
                         },
-                        onRequestNotificationAccess = {
-                            startActivity(PermissionManager.notificationAccessIntent())
-                        },
                         onRequestReadMedia = {
                             runtimePermissionLauncher.launch(
                                 PermissionManager.readMediaPermissionName()

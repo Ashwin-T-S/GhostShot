@@ -17,7 +17,7 @@ Take a screenshot, pick an auto-delete countdown from an instant floating pop-up
 - **1 to 6 Configurable Timer Slots:** Keep a single default expiry timer or enable up to 6 quick-action durations on the pop-up.
 - **Zero-Polling, Ultra-Low Battery Architecture:**
   - Uses a kernel-level `FileObserver` (`inotify`) scoped strictly to your chosen Screenshots folder—**0% idle CPU** and **0 wakeups** on Camera photos or messaging downloads.
-  - Combines strict `NotificationListenerService` matching with battery-batched `WorkManager` scheduling (survives app kills and device reboots).
+  - Uses battery-batched `WorkManager` scheduling (survives app kills and device reboots) and never requests Notification Access or reads any of your notifications.
 - **Permanent Delete or Safe Bin Mode:**
   - **Permanent Delete ON:** Silences system prompts and permanently erases expired screenshots via Android's **Storage Access Framework (SAF)**.
   - **Permanent Delete OFF (GhostShot Bin):** Hides expired screenshots from your gallery inside an internal bin with **1-tap Restore** and **Empty Bin** controls.
@@ -30,20 +30,20 @@ Take a screenshot, pick an auto-delete countdown from an instant floating pop-up
 ## Download & Install (APK)
 
 1. Go to the [**Latest Release**](https://github.com/Ashwin-T-S/GhostShot/releases/latest).
-2. Download `GhostShot-v1.0.0.apk` and open it on your Android 8.0+ device.
+2. Download `GhostShot-v1.0.1.apk` and open it on your Android 8.0+ device.
 3. Grant the guided setup permissions in the app:
    - **Screenshots Folder (SAF):** Grants silent delete access *only* to the folder you select (no broad *All Files Access* permission needed).
    - **Display Over Other Apps:** Required to show the timer pop-up over other apps.
    - **Read Media / Images:** Loads screenshot thumbnails and the Swipe & Sort list.
    - **Battery Optimization (Unrestricted):** Prevents the OS from stopping background detection.
-   - **Notification Access (Optional Backup):** Complements `FileObserver` on system screenshot notifications.
+   - **Post Notifications:** Allows the minimal foreground-service indicator.
 
 ---
 
 ## Tech Stack
 
 - **Language & UI:** Kotlin, Jetpack Compose, Material 3
-- **Background & Scheduling:** `FileObserver` (`CLOSE_WRITE` / `MOVED_TO`), `NotificationListenerService`, `WorkManager`
+- **Background & Scheduling:** `FileObserver` (`CLOSE_WRITE` / `MOVED_TO`), `WorkManager`
 - **Storage & Export:** Storage Access Framework (`DocumentFile` / `DocumentsContract`), SQLite, DataStore Preferences, Android `PdfDocument`
 
 ---
