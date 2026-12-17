@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Top-left screenshot crop corner -->
+    <path
+        android:pathData="M30,42 L30,34 Q30,30 34,30 L42,30"
+        android:strokeWidth="4.5"
+        android:strokeColor="#E8C8CA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Top-right screenshot crop corner -->
+    <path
+        android:pathData="M66,30 L74,30 Q78,30 78,34 L78,42"
+        android:strokeWidth="4.5"
+        android:strokeColor="#E8C8CA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Bottom-right screenshot crop corner -->
+    <path
+        android:pathData="M78,66 L78,74 Q78,78 74,78 L66,78"
+        android:strokeWidth="4.5"
+        android:strokeColor="#E8C8CA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Bottom-left screenshot crop corner -->
+    <path
+        android:pathData="M42,78 L34,78 Q30,78 30,74 L30,66"
+        android:strokeWidth="4.5"
+        android:strokeColor="#E8C8CA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Minimal countdown arc -->
+    <path
+        android:pathData="M54,42 A12,12 0 1,1 42.72,49.90"
+        android:strokeWidth="4"
+        android:strokeColor="#E8C8CA"
+        android:strokeLineCap="round" />
+
+    <!-- Minimal timer hands -->
+    <path
+        android:pathData="M54,48 L54,54 L59,57"
+        android:strokeWidth="4"
+        android:strokeColor="#E8C8CA"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
