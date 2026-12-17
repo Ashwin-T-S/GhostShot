@@ -1,31 +1,67 @@
-# GhostShot
+# GhostShot — Auto-Delete Screenshot Manager & Cleaner for Android
 
-An open-source, battery-optimized Android utility that detects new screenshots and pops up an instant auto-delete timer—cleaning up temporary screenshots automatically with zero background polling.
+[![Latest Release](https://img.shields.io/github/v/release/Ashwin-T-S/GhostShot?style=flat-square&color=E8C8CA)](https://github.com/Ashwin-T-S/GhostShot/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Android API 26+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?style=flat-square)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square)](https://kotlinlang.org)
 
-## Features
-- **Instant Screenshot Pop-up:** Appears over any app with a preview thumbnail and customizable timer presets (1 to 6 active options, plus **Keep**).
-- **Zero-Polling Detection:** Uses a kernel-level `FileObserver` (`inotify`) scoped strictly to your chosen Screenshots folder plus strict `NotificationListenerService` matching—`0%` idle CPU and `0` wakeups on Camera or messaging images.
-- **Permanent Delete or Bin Mode:** Choose **Permanent Delete** (erases expired screenshots directly via Storage Access Framework) or toggle it off to hold expired items in **GhostShot Bin** with 1-tap restore.
-- **Share & Delete + Save as PDF:** Share a screenshot and schedule its deletion in one tap, or export any screenshot directly to `Downloads/GhostShot` as a PDF.
-- **Swipe & Sort:** Triage existing screenshots with 4-way swipe gestures (`Delete/Bin`, `Timer 1`, `Timer 2`, `Keep`) and Undo support.
+**GhostShot** is a lightweight, open-source (FOSS) **Android screenshot cleaner and temporary screenshot timer** built with **Kotlin**, **Jetpack Compose**, and **Material 3**.
 
-## Installation
-Download the latest APK from the [Releases](../../releases) page and install it on Android 8.0+ (API 26+).
+Take a screenshot, pick an auto-delete countdown from an instant floating pop-up (`1` to `6` customizable timers or **Keep**), and let GhostShot automatically clear expired screenshots from your phone—with **no root required** and **zero background polling**.
 
-### Required Permissions
-- **Screenshots Folder (SAF):** Grants silent delete access strictly to your chosen Screenshots folder (no broad *All Files Access* required).
-- **Display Over Other Apps:** Lets GhostShot show the quick timer pop-up right after a screenshot.
-- **Read Media / Images:** Loads screenshot previews and the Swipe & Sort gallery.
-- **Battery Optimization (Unrestricted):** Prevents the OS from killing background screenshot detection.
-- **Notification Access (Optional Backup):** Complements `FileObserver` on system screenshot notifications.
+---
+
+## Key Features
+
+- **Instant Floating Screenshot Pop-Up:** Automatically detects newly captured screenshots and opens a Material 3 overlay card with a thumbnail preview and quick expiry buttons (`45 minutes`, `5 hours`, `3 days`, or custom durations).
+- **1 to 6 Configurable Timer Slots:** Keep a single default expiry timer or enable up to 6 quick-action durations on the pop-up.
+- **Zero-Polling, Ultra-Low Battery Architecture:**
+  - Uses a kernel-level `FileObserver` (`inotify`) scoped strictly to your chosen Screenshots folder—**0% idle CPU** and **0 wakeups** on Camera photos or messaging downloads.
+  - Combines strict `NotificationListenerService` matching with battery-batched `WorkManager` scheduling (survives app kills and device reboots).
+- **Permanent Delete or Safe Bin Mode:**
+  - **Permanent Delete ON:** Silences system prompts and permanently erases expired screenshots via Android's **Storage Access Framework (SAF)**.
+  - **Permanent Delete OFF (GhostShot Bin):** Hides expired screenshots from your gallery inside an internal bin with **1-tap Restore** and **Empty Bin** controls.
+- **Swipe & Sort Gallery Cleaner:** Triage existing screenshots in your folder using fast 4-way swipe gestures (**Delete / Bin**, **Timer 1**, **Timer 2**, **Keep**) with Undo support.
+- **Share & Delete + Save as PDF:** Share a temporary screenshot and schedule automatic deletion in 1 hour, or export any screenshot as a crisp single-page PDF in `Downloads/GhostShot`.
+- **Adaptive & Monochrome Vector Icon:** Pure XML vector launcher icon supporting Material You / themed monochrome icon packs.
+
+---
+
+## Download & Install (APK)
+
+1. Go to the [**Latest Release**](https://github.com/Ashwin-T-S/GhostShot/releases/latest).
+2. Download `GhostShot-v1.0.0.apk` and open it on your Android 8.0+ device.
+3. Grant the guided setup permissions in the app:
+   - **Screenshots Folder (SAF):** Grants silent delete access *only* to the folder you select (no broad *All Files Access* permission needed).
+   - **Display Over Other Apps:** Required to show the timer pop-up over other apps.
+   - **Read Media / Images:** Loads screenshot thumbnails and the Swipe & Sort list.
+   - **Battery Optimization (Unrestricted):** Prevents the OS from stopping background detection.
+   - **Notification Access (Optional Backup):** Complements `FileObserver` on system screenshot notifications.
+
+---
+
+## Tech Stack
+
+- **Language & UI:** Kotlin, Jetpack Compose, Material 3
+- **Background & Scheduling:** `FileObserver` (`CLOSE_WRITE` / `MOVED_TO`), `NotificationListenerService`, `WorkManager`
+- **Storage & Export:** Storage Access Framework (`DocumentFile` / `DocumentsContract`), SQLite, DataStore Preferences, Android `PdfDocument`
+
+---
 
 ## Building from Source
-1. Open the project in **Android Studio** (or build via CLI with **JDK 17 or 21** and Android SDK API 35).
-2. Run:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Ashwin-T-S/GhostShot.git
+   ```
+2. Open in **Android Studio** (or build via CLI with **JDK 17 or 21** and Android SDK API 35):
    ```bash
    ./gradlew assembleDebug
    ```
-   *(Or `./gradlew assembleRelease` with your own signing config.)*
+   *(To build an unsigned release APK: `./gradlew assembleRelease`.)*
+
+---
 
 ## License
-[MIT](LICENSE)
+
+Released under the [MIT License](LICENSE).
