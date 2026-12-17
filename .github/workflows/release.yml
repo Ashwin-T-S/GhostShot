@@ -28,16 +28,18 @@ jobs:
       - name: Build Release APK
         run: ./gradlew assembleRelease
 
-      - name: Rename unsigned release APK
+      - name: Rename release APK
         run: |
-          APK_PATH="app/build/outputs/apk/release/app-release-unsigned.apk"
           if [ -f "app/build/outputs/apk/release/app-release.apk" ]; then
-            APK_PATH="app/build/outputs/apk/release/app-release.apk"
+            cp "app/build/outputs/apk/release/app-release.apk" "GhostShot-${GITHUB_REF_NAME}.apk"
+            echo "APK_FILE=GhostShot-${GITHUB_REF_NAME}.apk" >> $GITHUB_ENV
+          else
+            cp "app/build/outputs/apk/release/app-release-unsigned.apk" "GhostShot-${GITHUB_REF_NAME}-unsigned.apk"
+            echo "APK_FILE=GhostShot-${GITHUB_REF_NAME}-unsigned.apk" >> $GITHUB_ENV
           fi
-          cp "$APK_PATH" "GhostShot-${GITHUB_REF_NAME}.apk"
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: GhostShot-${{ github.ref_name }}.apk
+          files: ${{ env.APK_FILE }}
           generate_release_notes: true
