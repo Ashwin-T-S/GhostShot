@@ -137,12 +137,9 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                // Start the zero-polling ContentObserver + FileObserver watcher once core permissions are granted
-                LaunchedEffect(
-                    permissionStatus.hasReadMediaPermission,
-                    permissionStatus.hasOverlayPermission
-                ) {
-                    if (permissionStatus.hasReadMediaPermission && permissionStatus.hasOverlayPermission) {
+                // Start the zero-polling FileObserver watcher as soon as media permission is granted
+                LaunchedEffect(permissionStatus.hasReadMediaPermission) {
+                    if (permissionStatus.hasReadMediaPermission) {
                         ScreenshotWatcherService.start(context.applicationContext)
                     }
                 }
@@ -350,6 +347,9 @@ class MainActivity : ComponentActivity() {
                         },
                         onRequestOverlay = {
                             startActivity(PermissionManager.overlaySettingsIntent(context))
+                        },
+                        onOpenAppInfo = {
+                            startActivity(PermissionManager.appInfoSettingsIntent(context))
                         },
                         onRequestReadMedia = {
                             runtimePermissionLauncher.launch(

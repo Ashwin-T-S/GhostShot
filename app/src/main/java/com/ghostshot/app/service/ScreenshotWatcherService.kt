@@ -23,7 +23,9 @@ import com.ghostshot.app.R
 import com.ghostshot.app.data.GhostShotSettings
 import com.ghostshot.app.data.SettingsRepository
 import com.ghostshot.app.detector.ScreenshotFinder
+import com.ghostshot.app.overlay.ScreenshotNotificationFallback
 import com.ghostshot.app.overlay.ScreenshotOverlayManager
+import android.provider.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -234,11 +236,19 @@ class ScreenshotWatcherService : Service() {
                     }.getOrNull()
 
                     if (detected != null) {
-                        ScreenshotOverlayManager.show(
-                            context = applicationContext,
-                            screenshot = detected,
-                            presets = settings.activePresets
-                        )
+                        if (Settings.canDrawOverlays(applicationContext)) {
+                            ScreenshotOverlayManager.show(
+                                context = applicationContext,
+                                screenshot = detected,
+                                presets = settings.activePresets
+                            )
+                        } else {
+                            ScreenshotNotificationFallback.show(
+                                context = applicationContext,
+                                screenshot = detected,
+                                presets = settings.activePresets
+                            )
+                        }
                         break
                     }
                 }

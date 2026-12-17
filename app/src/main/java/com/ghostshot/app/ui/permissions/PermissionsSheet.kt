@@ -39,6 +39,7 @@ fun PermissionsDialog(
     onSelectFolder: () -> Unit,
     onRequestBattery: () -> Unit,
     onRequestOverlay: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onRequestReadMedia: () -> Unit,
     onRequestPostNotifications: () -> Unit
 ) {
@@ -130,10 +131,41 @@ fun PermissionsDialog(
 
                 PermissionRow(
                     title = "Overlay Permission",
-                    subtitle = "Shows the timer pop-up right after a screenshot",
+                    subtitle = "Shows the floating pop-up (optional — uses notification actions if off)",
                     granted = status.hasOverlayPermission,
                     onClick = onRequestOverlay
                 )
+
+                if (!status.hasOverlayPermission) {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.background,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "Seeing \"App was denied access\"?",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = "Android 13+ locks Overlay on GitHub APKs by default:\n1. Tap Open App Info below\n2. Tap ⋮ (top-right) → Allow restricted settings\n3. Return here and enable Overlay Permission",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            OutlinedButton(
+                                onClick = onOpenAppInfo,
+                                shape = RoundedCornerShape(20.dp),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                            ) {
+                                Text("Open App Info (⋮)")
+                            }
+                        }
+                    }
+                }
 
                 PermissionRow(
                     title = "Read Screenshot (Allow All)",

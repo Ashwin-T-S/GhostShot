@@ -30,13 +30,13 @@ Take a screenshot, pick an auto-delete countdown from an instant floating pop-up
 ## Download & Install (APK)
 
 1. Go to the [**Latest Release**](https://github.com/Ashwin-T-S/GhostShot/releases/latest).
-2. Download `GhostShot-v1.0.1.apk` and open it on your Android 8.0+ device.
+2. Download `GhostShot-v1.0.2.apk` and open it on your Android 8.0+ device.
 3. Grant the guided setup permissions in the app:
    - **Screenshots Folder (SAF):** Grants silent delete access *only* to the folder you select (no broad *All Files Access* permission needed).
-   - **Display Over Other Apps:** Required to show the timer pop-up over other apps.
+   - **Display Over Other Apps (Optional — Floating Pop-Up):** Shows the instant floating timer pop-up. *(If Android shows **"App was denied access / Restricted settings"** because the APK was sideloaded from a browser, tap **Open App Info (⋮)** in GhostShot → tap **⋮** top-right → **Allow restricted settings**, or leave Overlay off to use quick notification timer buttons instead.)*
    - **Read Media / Images:** Loads screenshot thumbnails and the Swipe & Sort list.
    - **Battery Optimization (Unrestricted):** Prevents the OS from stopping background detection.
-   - **Post Notifications:** Allows the minimal foreground-service indicator.
+   - **Post Notifications:** Allows the minimal foreground-service indicator and quick notification prompt fallback.
 
 ---
 

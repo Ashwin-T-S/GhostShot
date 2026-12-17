@@ -24,7 +24,7 @@ class BootReceiver : BroadcastReceiver() {
             savedFolderUri = settings.screenshotFolderUri,
             savedFolderDisplay = settings.screenshotFolderDisplay
         )
-        if (status.hasReadMediaPermission && status.hasOverlayPermission) {
+        if (status.hasReadMediaPermission) {
             ScreenshotWatcherService.start(appContext)
         }
     }

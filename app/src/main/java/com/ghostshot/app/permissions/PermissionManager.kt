@@ -103,4 +103,11 @@ object PermissionManager {
             Uri.parse("package:${context.packageName}")
         )
     }
+
+    fun appInfoSettingsIntent(context: Context): Intent {
+        return Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.parse("package:${context.packageName}")
+        )
+    }
 }
